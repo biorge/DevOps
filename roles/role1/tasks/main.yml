@@ -1,0 +1,16 @@
+---
+- name: Установка Docker
+  ansible.builtin.import_tasks: subtasks/install_docker.yml
+  tags: install_docker
+
+- name: Клонирование репозиториев
+  ansible.builtin.import_tasks: subtasks/clone_repos.yml
+  tags: clone_repos
+
+- name: Запуск микросервисов
+  ansible.builtin.import_tasks: subtasks/start_services.yml
+  tags: start_services
+
+- name: Остановка микросервисов
+  ansible.builtin.import_tasks: subtasks/stop_services.yml
+  tags: stop_services

@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ../devops_backend
+      dockerfile: Dockerfile
+    container_name: backend_app
+    restart: always
+    volumes:
+      - backend_data:/app
+    networks:
+      - app_network
+
+  frontend:
+    build:
+      context: ../devops_frontend
+      dockerfile: Dockerfile
+    container_name: frontend_app
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - app_network
+
+volumes:
+  backend_data:
+
+networks:
+  app_network:
+    driver: bridge

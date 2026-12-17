@@ -1,0 +1,6 @@
+ansible_user: biorge
+frontend_repo: "https://github.com/biorge/devops_frontend.git"
+backend_repo: "https://github.com/biorge/devops_backend.git"
+devops_repo: "https://github.com/biorge/DevOps.git"
+app_dir: "/home/{{ ansible_user }}/ansible_app"
+compose_file: docker-compose.yml
