@@ -12,7 +12,7 @@
     name: docker
     state: started
     enabled: yes
-when: ansible_service_mgr == "systemd"
+  when: ansible_service_mgr == "systemd"
 
 - name: Добавить пользователя в группу docker
   ansible.builtin.user:
